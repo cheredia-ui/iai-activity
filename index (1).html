@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IAI Activity</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f5f9;
+      color: #222;
+      text-align: center;
+      padding: 40px 20px;
+      transition: background-color 0.3s ease;
+    }
+    main {
+      max-width: 650px;
+      margin: auto;
+      padding: 30px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+    }
+    button, input {
+      font: inherit;
+      padding: 10px 14px;
+      margin: 8px;
+      border: 1px solid #bbb;
+      border-radius: 7px;
+    }
+    button {
+      cursor: pointer;
+      background: #2463eb;
+      color: white;
+      border: none;
+    }
+    button:hover { background: #174bb8; }
+    section { margin: 28px 0; }
+    #message { min-height: 24px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Welcome to My Personal Webpage!</h1>
+    <p>Hello! This is my personal webpage. Try the interactive elements below.</p>
+
+    <section>
+      <h2>1. Change the Text</h2>
+      <p id="changingText">Click the button to change this text.</p>
+      <button id="textButton" type="button">Click me</button>
+    </section>
+
+    <section>
+      <h2>2. Enter Your Name</h2>
+      <form id="nameForm">
+        <label for="userName">Your name:</label>
+        <input id="userName" name="userName" type="text" placeholder="Enter your name">
+        <button type="submit">Submit</button>
+      </form>
+      <p id="message" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2>3. Change the Background Color</h2>
+      <button id="colorButton" type="button">Switch background color</button>
+    </section>
+  </main>
+
+  <script>
+    const textButton = document.getElementById("textButton");
+    const changingText = document.getElementById("changingText");
+
+    textButton.addEventListener("click", function () {
+      changingText.textContent = "The text has changed! JavaScript is working.";
+    });
+
+    const nameForm = document.getElementById("nameForm");
+    const userName = document.getElementById("userName");
+    const message = document.getElementById("message");
+
+    nameForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = userName.value.trim();
+
+      if (name === "") {
+        message.textContent = "Please enter your name.";
+        message.style.color = "red";
+      } else {
+        message.textContent = "Hello, " + name + "! Welcome to my webpage.";
+        message.style.color = "green";
+      }
+    });
+
+    const colorButton = document.getElementById("colorButton");
+    let isAlternateColor = false;
+
+    colorButton.addEventListener("click", function () {
+      document.body.style.backgroundColor =
+        isAlternateColor ? "#f2f5f9" : "#dff4e4";
+      isAlternateColor = !isAlternateColor;
+    });
+  </script>
+</body>
+</html>
